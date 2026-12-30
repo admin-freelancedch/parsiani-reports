@@ -1,8 +1,12 @@
 (() => {
+  // The key is read from ?auth= on every load (the link in GHL always carries it) and stays in the URL,
+  // so refreshes and GHL iframes work. sessionStorage is only a fallback and may be blocked in iframes.
   const KEY_STORE = 'parsiani-report-key';
+  const store = { get() { try { return sessionStorage.getItem(KEY_STORE); } catch { return null; } },
+    set(v) { try { sessionStorage.setItem(KEY_STORE, v); } catch {} }, clear() { try { sessionStorage.removeItem(KEY_STORE); } catch {} } };
   const params = new URLSearchParams(location.search);
-  const key = params.get('auth') || sessionStorage.getItem(KEY_STORE);
-  if (params.has('auth')) { sessionStorage.setItem(KEY_STORE, key); params.delete('auth'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '')); }
+  const key = params.get('auth') || store.get();
+  if (params.get('auth')) store.set(key);
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -112,7 +116,7 @@
     if (!key) { $('#asof').textContent = ''; $('#content').innerHTML = '<p class="msg">Access denied. Open this report from the link in GoHighLevel.</p>'; return; }
     try {
       const res = await fetch('/api/report', { headers: { 'x-report-key': key }, cache: 'no-store' });
-      if (res.status === 401) { sessionStorage.removeItem(KEY_STORE); $('#asof').textContent = ''; $('#content').innerHTML = '<p class="msg">Access denied. The link is missing the correct access key.</p>'; return; }
+      if (res.status === 401) { store.clear(); $('#asof').textContent = ''; $('#content').innerHTML = '<p class="msg">Access denied. The link is missing the correct access key.</p>'; return; }
       if (!res.ok) throw new Error(res.status);
       render(await res.json());
     } catch (e) { $('#asof').textContent = ''; $('#content').innerHTML = '<p class="msg">The report could not be loaded. Please try again in a moment.</p>'; }
