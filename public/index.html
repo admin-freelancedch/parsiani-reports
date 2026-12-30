@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Parsiani Real Estate - Opportunities Report</title>
+<title>Parsiani Real Estate - Reports</title>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main class="viz-root" id="app">
   <header class="top">
     <div>
-      <h1>Opportunities Report</h1>
-      <p class="sub" id="asof">Loading…</p>
+      <h1>Parsiani Real Estate Reports</h1>
+      <p class="sub" id="asof"></p>
     </div>
   </header>
-  <div id="content" aria-live="polite"><p class="msg">Loading report…</p></div>
+  <nav class="tabs" role="tablist" aria-label="Reports" id="tabs" hidden>
+    <button role="tab" id="tab-opportunities" data-tab="opportunities" aria-controls="content">Opportunities</button>
+    <button role="tab" id="tab-agents" data-tab="agents" aria-controls="content">Agents</button>
+    <button role="tab" id="tab-contacts" data-tab="contacts" aria-controls="content">Contacts</button>
+  </nav>
+  <div id="content" role="tabpanel" aria-live="polite"><p class="msg">Loading report…</p></div>
 </main>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 <script src="/app.js"></script>
