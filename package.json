@@ -1,0 +1,11 @@
+{
+  "name": "parsiani-reporting",
+  "private": true,
+  "type": "module",
+  "description": "Opportunities report for Parsiani Real Estate (GHL -> Supabase -> Netlify)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "sync": "node scripts/sync.mjs"
+  }
+}
